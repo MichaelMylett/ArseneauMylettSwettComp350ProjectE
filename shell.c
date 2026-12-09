@@ -1,3 +1,5 @@
+
+
 void syscall(int ax, int bx, int cx, int dx);
 
 int main(){
@@ -12,6 +14,7 @@ int fileentry;
 char lineToWrite[80];
 int curChar;
 int sectorsToWrite;
+enableInterrupts();
 
 while(1){
 	    
@@ -27,7 +30,7 @@ while(1){
 		syscall(3, filename,buffer,&sectorsRead);
 		if (sectorsRead !=0){
 			syscall(0,buffer,0,0);
-			syscall(0,"\r\n",0,0);
+			syscall(0,"\r\n");
 		}else{
 			syscall(0,"File Not Found \r\n",0,0);
 		}
@@ -38,7 +41,7 @@ while(1){
                 }
 		/*syscall(0,filename,0,0);*/
 		syscall(4,filename,0,0);
-		syscall(0,"\r\n",0,0);
+		//syscall(0,"\r\n",0,0);
 
 	}
 
@@ -81,24 +84,39 @@ while(1){
 
 		syscall(8, buffer, filename, sectorsRead);
 	}
-	else if (line[0] = 'c' && line[1] == 'r' && line[2] == 'e' && line[3] == 'a' && line[4] == 't' && line[5] == 'e' && line[6] == ' ') {
+	else if (line[0] == 'c' && line[1] == 'r' && line[2] == 'e' && line[3] == 'a' && line[4] == 't' && line[5] == 'e' && line[6] == ' ') {
 		//do this friday
 		curChar = 0;
+
+		//used for padding the filename with extra \0s   
+		filename[6];
+		for(i=0; i<6;i++){
+			filename[i]= '\0';
+		}
+
 		while(1) {
 			syscall(1, lineToWrite, 0, 0);
 
 			//end loop if empty line entered
 			if (lineToWrite[0] == '\r') {
+				
 				break;
 			}
+			
 			//if characters typed into line, append to buffer
 			for (i = 0; lineToWrite[i] != '\0'; i++) {
+				if(buffer[curChar] == '\r'){
+					break;
+				}
 				buffer[curChar] = lineToWrite[i];
 				curChar++;
 			}
+		
 		}
 		for (i = 7; i < 13; i++) {
+			
 			filename[i-7] = line[i];
+	
 		}
 		sectorsToWrite = curChar / 512;
 		if (curChar % 512 != 0) {
