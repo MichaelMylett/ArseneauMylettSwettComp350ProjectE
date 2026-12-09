@@ -15,6 +15,7 @@ int processStackPointer[8];
 int currentProcess;
 int main(){
 int i;
+void killProcess(char*);
 
 char buffer2[512];
 char buffer3[512];
@@ -335,6 +336,7 @@ void executeProgram(char* name){
 
 /*Step 3 */ 
 void terminate() { /* was terminate(char* name) */
+	
 	int dataseg =setKernelDataSegment();
 	processActive[currentProcess]= 0; 
 	restoreDataSegment(dataseg);
@@ -346,7 +348,6 @@ while(1);
 void handleTimerInterrupt(int segment, int sp){
 	int dataseg;
 	int i;
-	//printString("Tic");
 	dataseg = setKernelDataSegment();
 	
 	        for(i=0; i<8; i++)
@@ -385,6 +386,18 @@ void handleTimerInterrupt(int segment, int sp){
 	returnFromTimer(segment,sp);
 }
 
+
+void killProcess(char* bx){
+	int dataseg;
+	int processToKill;
+	
+	dataseg = setKernelDataSegment();
+
+	processToKill = bx - '0'; //found this online. Converts char to int
+	processActive[processToKill]=0;
+	restoreDataSegment(dataseg);
+}
+
 /* End of Project C */
 
 /*step4 and 5 */
@@ -417,6 +430,9 @@ else if(ax==7){
 	}
 else if(ax==8){
 	writeFile((char*)bx,cx,dx);
+	}
+else if(ax==9){
+	killProcess((char*)bx);
 	}
 }
 

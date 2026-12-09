@@ -127,6 +127,12 @@ while(1){
 		//syscall(0, sectorsToWrite, 0, 0);
 		syscall(8, buffer, filename, sectorsToWrite);
 	}
+	else if(line[0] =='k' && line[1]== 'i' && line[2]== 'l' && line[3]=='l' && line[4]== ' '){
+		 
+		syscall(9,line[5],0,0);
+		
+		syscall(0,"\r\n",0,0);
+	}
 	else{
 		syscall(0,"Command Not Found\r\n",0,0);
 		}
