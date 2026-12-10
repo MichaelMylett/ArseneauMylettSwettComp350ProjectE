@@ -12,7 +12,9 @@ Note: Since the variables of the process table are global variables stored in th
 
 Ex. 
 dataseg = setKernelDataSegment();
+
 currentProcess=...
+
 restoreDataSegment(dataseg);
 
 handleTimerInterrupt(int segment, int sp): 
