@@ -48,6 +48,7 @@ while(1){
 	else if(line[0] =='d' && line[1]=='i' && line[2]=='r'){
     syscall(2,dir,2,0);
     for(fileentry=0; fileentry<512; fileentry=fileentry+32){
+
         if(dir[fileentry] != '\0'){
             for(i=0; i<6; i++){
             buffer[i]=dir[fileentry + i];
@@ -99,32 +100,34 @@ while(1){
 
 			//end loop if empty line entered
 			if (lineToWrite[0] == '\r') {
-				
 				break;
 			}
+			 buffer[curChar] = '\0';
+
 			
 			//if characters typed into line, append to buffer
 			for (i = 0; lineToWrite[i] != '\0'; i++) {
-				if(buffer[curChar] == '\r'){
+				//if enter is pressed, break so it dosent get appended to the buffer
+				if(lineToWrite[i] == '\r'){
 					break;
-				}
+				} 
 				buffer[curChar] = lineToWrite[i];
 				curChar++;
 			}
 		
 		}
 		for (i = 7; i < 13; i++) {
-			
+			if( filename[i]== '\r' || filename[i]== '\0'){
+				break;
+			}
 			filename[i-7] = line[i];
+			
 	
 		}
 		sectorsToWrite = curChar / 512;
 		if (curChar % 512 != 0) {
 			sectorsToWrite += 1;
 		}
-		//syscall(0, buffer, 0, 0);
-		//syscall(0, filename, 0, 0);
-		//syscall(0, sectorsToWrite, 0, 0);
 		syscall(8, buffer, filename, sectorsToWrite);
 	}
 	else if(line[0] =='k' && line[1]== 'i' && line[2]== 'l' && line[3]=='l' && line[4]== ' '){
