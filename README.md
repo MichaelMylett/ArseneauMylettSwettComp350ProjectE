@@ -8,7 +8,8 @@ executeProgam(char* name):
 
 The executeProgram function takes in a filename and executes it. It uses 2 arrays that make up a process table. processActive[8] keeps track of the active process. and processStackPointer[8] to keep track of the stack pointer for each active process. When initialized in main(), each index of processActive is set to 0 and processStackPointer to 0xff00. executeProgram() first starts by reading a file using the readFile() function. Then it finds an empty spot in the processActive array. It then sets the segment and puts the file contents into it. After, it calls initializeProgram(segment) and sets sets the index of processActive to 1 to mark that process as active. It then sets the corresponding index in processStackPointer back to 0xff00. 
 
-Note: Since the variables of the process table are global variables stored in the kernel's segment, to access these variables we were provided two assembly functions. Those being setKernelDataSegment() and restoreDataSegment() which surround the variable which is being accessed. 
+Note: Since the variables of the process table are global variables stored in the kernel's segment, to access these variables we were provided two assembly functions. Those being setKernelDataSegment() and restoreDataSegment() which surround the variable which is being accessed.
+
 Ex. 
 dataseg = setKernelDataSegment();
 currentProcess=...
