@@ -17,6 +17,8 @@ currentProcess=...
 
 restoreDataSegment(dataseg);
 
+
+
 handleTimerInterrupt(int segment, int sp): 
 
 This function takes in two ints (a segment and a stack pointer(sp) ). First it draws the active process numbers to the top right of the screen. If currentProcess != -1. (-1 the deafult value set for currentProcess in main meaning no process is running) it saves the stack pointer of the current process to the processStackPointer array. Then in the while(1) loop, it loops through the processActive array to find an active process to run. If a process is found, it gets the current segment and stack pointer of that process. It then calls the provided assembly function: returnFromTimer with segment and the stack pointer passed in as parameters.
