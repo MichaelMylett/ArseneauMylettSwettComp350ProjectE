@@ -1,5 +1,7 @@
-James Arseneau, Michael Mylett, Zach Swett
+James Arseneau, Michael Mylett, Zach Swett.
+
 Project E
+
 For testing our operating system features, we ran our functions in main or used shell commands based on what was described in each step of the project. Any function call tests that are not still commented out in main() are provided in the project document posted on Bloackboard, which gives instructions on how to test each function.
 
 executeProgam(char* name) 
