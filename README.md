@@ -21,7 +21,7 @@ This function takes in two ints (a segment and a stack pointer(sp) ). First it d
 
 
 # void terminate()
-Simple function to end an active process. Sets the index of the current process in the processActive array = 0
+Simple function to end an active process. Sets the current process in the processActive array = 0
 
 
 # main()
